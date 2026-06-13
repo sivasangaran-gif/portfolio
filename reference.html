@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Rohit Bapu | Cloud & AI Engineer — Futuristic Portfolio</title>
+  <!-- Fonts + Icons + Tailwind -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    /* ---------- RESET & DESIGN SYSTEM ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #05070a;
+      font-family: 'Inter', sans-serif;
+      color: #edf2ff;
+      overflow-x: hidden;
+    }
+    /* animated mesh background (refined) */
+    .bg-aura {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: radial-gradient(circle at 30% 10%, #0a0f1a, #020408);
+    }
+    .bg-aura::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: radial-gradient(circle at 60% 70%, rgba(0, 210, 255, 0.08), transparent 70%);
+      animation: slowDrift 32s infinite alternate;
+    }
+    @keyframes slowDrift {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(6%, 10%) rotate(3deg); }
+    }
+    /* custom scroll */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0a0f18; }
+    ::-webkit-scrollbar-thumb { background: #14b8c6; border-radius: 6px; }
+
+    /* sidebar styling (glass, fixed left) */
+    .sidebar-glass {
+      background: rgba(8, 14, 26, 0.75);
+      backdrop-filter: blur(16px);
+      border-right: 1px solid rgba(20, 184, 198, 0.25);
+      box-shadow: 8px 0 32px rgba(0, 0, 0, 0.3);
+    }
+    .nav-item {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .nav-item:hover {
+      color: #2dd4bf;
+      transform: translateX(5px);
+      text-shadow: 0 0 5px #2dd4bf80;
+    }
+    .initiate-btn {
+      background: linear-gradient(105deg, #0e2a38, #0a4c5e);
+      border: 1px solid rgba(6, 182, 212, 0.6);
+      transition: 0.25s;
+    }
+    .initiate-btn:hover {
+      background: linear-gradient(105deg, #0f3445, #0e5f74);
+      box-shadow: 0 0 14px #00ccff66;
+      transform: translateY(-2px);
+    }
+    /* glass cards & modern elements */
+    .glass-card {
+      background: rgba(12, 22, 35, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      border-radius: 2rem;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .glass-card:hover {
+      border-color: #2dd4bfaa;
+      box-shadow: 0 25px 35px -15px rgba(0, 210, 210, 0.3);
+      transform: translateY(-6px);
+    }
+    .competency-chip {
+      background: rgba(0, 180, 210, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      border-radius: 40px;
+      padding: 0.5rem 1.2rem;
+      font-weight: 500;
+      backdrop-filter: blur(2px);
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .competency-chip i { color: #2dd4bf; }
+    .featured-tag {
+      background: rgba(0, 210, 200, 0.2);
+      border-radius: 60px;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .section-title {
+      background: linear-gradient(120deg, #ffffff, #a5f3fc);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .timeline-dot {
+      width: 10px;
+      height: 10px;
+      background: #2dd4bf;
+      border-radius: 50%;
+      box-shadow: 0 0 8px cyan;
+    }
+    /* laptop-mockup placeholder */
+    .laptop-mock {
+      background: linear-gradient(145deg, #0f212e, #05161f);
+      border-radius: 24px;
+      border: 1px solid rgba(0, 230, 250, 0.4);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.6);
+    }
+    @media (max-width: 1024px) {
+      .sidebar-fixed {
+        position: fixed;
+        left: -280px;
+        top: 0;
+        bottom: 0;
+        z-index: 100;
+        transition: 0.3s ease;
+        width: 260px;
+      }
+      .sidebar-fixed.open {
+        left: 0;
+      }
+      .menu-overlay {
+        display: none;
+      }
+    }
+    .menu-overlay.active {
+      display: block;
+    }
+    section[id] {
+      scroll-margin-top: 30px;
+    }
+    /* text glow */
+    .glow-text {
+      text-shadow: 0 0 6px rgba(0,210,255,0.3);
+    }
+    /* ensure elements are visible even before JS loads */
+    .glass-card, .competency-chip, #home h1, #home p, .laptop-mock {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-aura"></div>
+
+<!-- ========== SIDEBAR (fixed left, futuristic navigation) ========== -->
+<aside id="sideMenu" class="sidebar-fixed lg:fixed lg:left-0 lg:top-0 lg:h-full w-[270px] z-50 sidebar-glass flex flex-col justify-between py-8 px-6 transition-all duration-300">
+  <div>
+    <!-- Logo -->
+    <div class="mb-10 mt-2">
+      <a href="#home" class="text-3xl font-black tracking-tight bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">ROHIT<span class="text-white/70">.</span></a>
+      <div class="h-0.5 w-12 bg-gradient-to-r from-cyan-400 to-transparent mt-2"></div>
+    </div>
+    <!-- Navigation menu (matching image vibe) -->
+    <nav class="flex flex-col gap-5 text-base font-medium">
+      <a href="#home" class="nav-link nav-item flex items-center gap-3 text-gray-300 hover:text-cyan-300 transition"><i class="fas fa-home w-5 text-cyan-400/70"></i> HOME</a>
+      <a href="#about" class="nav-link nav-item flex items-center gap-3 text-gray-300 hover:text-cyan-300 transition"><i class="fas fa-user-astronaut w-5 text-cyan-400/70"></i> ABOUT</a>
+      <a href="#skills" class="nav-link nav-item flex items-center gap-3 text-gray-300 hover:text-cyan-300 transition"><i class="fas fa-cloud-upload-alt w-5 text-cyan-400/70"></i> CLOUD ARCHITECTURE</a>
+      <a href="#linux" class="nav-link nav-item flex items-center gap-3 text-gray-300 hover:text-cyan-300 transition"><i class="fab fa-linux w-5 text-cyan-400/70"></i> LINUX SYSTEMS</a>
+      <a href="#projects" class="nav-link nav-item flex items-center gap-3 text-gray-300 hover:text-cyan-300 transition"><i class="fas fa-code-branch w-5 text-cyan-400/70"></i> PORTFOLIO</a>
+      <a href="#contact" class="nav-link nav-item flex items-center gap-3 text-gray-300 hover:text-cyan-300 transition"><i class="fas fa-paper-plane w-5 text-cyan-400/70"></i> CONTACT</a>
+    </nav>
+    <!-- INITIATE CONNECT button -->
+    <div class="mt-10">
+      <a href="#contact" class="initiate-btn w-full flex items-center justify-center gap-3 py-3 rounded-full text-white font-semibold text-sm tracking-wide transition-all"><i class="fas fa-bolt"></i> INITIATE CONNECT</a>
+    </div>
+    <!-- socials inside sidebar -->
+    <div class="flex gap-5 mt-12">
+      <a href="https://www.linkedin.com/in/rohit-bapu-s-b-572a46303/" target="_blank" class="text-gray-400 hover:text-cyan-400 text-xl transition-all"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/Rohitbapu" target="_blank" class="text-gray-400 hover:text-cyan-400 text-xl transition-all"><i class="fab fa-github"></i></a>
+      <a href="mailto:rohitbapu2008@gmail.com" class="text-gray-400 hover:text-cyan-400 text-xl transition-all"><i class="fas fa-envelope"></i></a>
+    </div>
+  </div>
+  <div class="text-[11px] text-gray-500 mt-8 hidden lg:block">
+    <i class="fas fa-terminal mr-1"></i> v1.0 — edge cloud
+  </div>
+</aside>
+
+<!-- ========== MOBILE MENU BUTTON & OVERLAY ========== -->
+<button id="mobileMenuBtn" class="lg:hidden fixed top-5 left-5 z-[60] bg-black/50 backdrop-blur-md p-2 rounded-xl border border-cyan-400/40 text-white text-xl"><i class="fas fa-bars"></i></button>
+<div id="overlay" class="menu-overlay fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+<!-- ========== MAIN CONTENT (RIGHT, MODERN LAYOUT) ========== -->
+<main class="lg:ml-[270px] w-full relative z-10">
+  
+  <!-- HERO SECTION — inspired by image: big name, title, laptop mockup area -->
+  <section id="home" class="min-h-screen flex items-center relative px-6 md:px-12 py-24">
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="absolute top-32 right-10 w-80 h-80 bg-cyan-500/10 rounded-full blur-[80px]"></div>
+    </div>
+    <div class="max-w-6xl w-full mx-auto grid lg:grid-cols-2 gap-12 items-center">
+      <div class="order-2 lg:order-1">
+        <div class="inline-flex items-center gap-2 bg-white/5 backdrop-blur-sm rounded-full px-4 py-1.5 border border-cyan-400/40 mb-5">
+          <span class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
+          <span class="text-xs font-medium tracking-wide">CLOUD & AI / LINUX CORE</span>
+        </div>
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-black leading-[1.2] tracking-tighter">
+          Rohit <span class="bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 bg-clip-text text-transparent">Bapu S B</span>
+        </h1>
+        <div class="text-xl md:text-2xl font-semibold text-cyan-200/90 mt-4 flex items-center gap-2 flex-wrap">
+          Cloud & AI Engineer <span class="text-gray-400 text-xl">|</span> <span class="text-white/80">Linux Enthusiast</span>
+        </div>
+        <p class="text-gray-300 text-lg max-w-xl mt-5 leading-relaxed">
+          Crafting scalable, secure, and intelligent infrastructures. First-year CSE student, AI researcher & cloud automation advocate.
+        </p>
+        <div class="flex flex-wrap gap-4 mt-8">
+          <a href="#projects" class="btn-cyber px-7 py-3 rounded-full bg-gradient-to-r from-cyan-800/60 to-blue-800/40 border border-cyan-400/60 font-semibold flex items-center gap-2 hover:scale-105 transition"><i class="fas fa-rocket"></i> Explore Architectures</a>
+          <a href="Resume.pdf" download class="border border-cyan-500/50 px-7 py-3 rounded-full text-cyan-300 font-medium hover:bg-cyan-500/10 transition flex items-center gap-2"><i class="fas fa-download"></i> Download CV</a>
+        </div>
+      </div>
+      <!-- Laptop mockup / terminal style (inspired by image) -->
+      <div class="order-1 lg:order-2 flex justify-center">
+        <div class="laptop-mock w-full max-w-md p-1 rounded-2xl bg-gradient-to-br from-cyan-900/30 to-slate-900/40">
+          <div class="bg-[#0a101c] rounded-2xl p-4 border border-white/5">
+            <div class="flex gap-1.5 mb-3 text-gray-500">
+              <div class="w-3 h-3 rounded-full bg-red-400"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div class="w-3 h-3 rounded-full bg-green-400"></div>
+              <span class="text-[10px] ml-2 font-mono text-cyan-300">~/rohit/portfolio</span>
+            </div>
+            <div class="font-mono text-sm text-gray-300 space-y-1">
+              <p><span class="text-cyan-400">$</span> cat about.me</p>
+              <p class="text-cyan-200">> Cloud Architect (in progress)</p>
+              <p class="text-cyan-200">> AI Security Researcher</p>
+              <p class="text-cyan-200">> Linux System Customizer</p>
+              <p class="mt-2"><span class="text-green-400">✔</span> 3 hackathon finalist</p>
+              <p><span class="text-purple-400">~/skills</span> : Python | AWS | TensorFlow</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + EDUCATION / CERTIFICATIONS integrated (modern card) -->
+  <section id="about" class="py-20 px-6 md:px-12">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-wrap justify-between items-end border-b border-white/10 pb-4 mb-12">
+        <div><span class="text-cyan-400 text-sm tracking-widest font-semibold">— PROFILE & CREDENTIALS</span><h2 class="text-4xl md:text-5xl font-bold section-title mt-2">Beyond the Code</h2></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="glass-card p-7">
+          <i class="fas fa-quote-left text-cyan-400 text-2xl opacity-60 mb-3"></i>
+          <p class="text-gray-200 leading-relaxed">First-year Computer Science Engineering student at <span class="text-cyan-300">Velammal College of Engineering & Technology, Madurai</span> (2025–2029). Deep passion for cloud-native architectures, Linux internals, and AI-driven security. I architect resilient systems and automate intelligent workflows.</p>
+          <p class="text-gray-300 mt-4">🏅 Top‑25 finalist in national hackathons (NeuralPath & PhishGuard) • 1st prize MockForge AI interviewer. Relentlessly building at the intersection of infrastructure & intelligence.</p>
+          <div class="flex flex-wrap gap-2 mt-6">
+            <span class="competency-chip text-xs"><i class="fas fa-cloud"></i> Cloud (Learning)</span>
+            <span class="competency-chip text-xs"><i class="fab fa-aws"></i> AWS (Learning)</span>
+            <span class="competency-chip text-xs"><i class="fab fa-linux"></i> Linux/Ubuntu</span>
+          </div>
+        </div>
+        <div class="space-y-5">
+          <div class="glass-card p-6 flex gap-4 flex-wrap items-start">
+            <i class="fas fa-graduation-cap text-3xl text-cyan-400"></i>
+            <div><h3 class="text-xl font-bold">Education</h3><div class="mt-2 space-y-2"><div class="flex gap-3 items-start"><div class="timeline-dot mt-1"></div><div><p class="font-semibold">B.E. Computer Science</p><p class="text-gray-400 text-sm">Velammal CET, Madurai | 2025 – 2029</p></div></div><div class="flex gap-3 items-start"><div class="timeline-dot mt-1"></div><div><p class="font-semibold">Higher Secondary</p><p class="text-gray-400 text-sm">Velammal Bodhi Campus | 2021 – 2025</p></div></div></div></div>
+          </div>
+          <div class="glass-card p-6 flex gap-4 flex-wrap items-start">
+            <i class="fas fa-certificate text-3xl text-cyan-400"></i>
+            <div><h3 class="text-xl font-bold">Certifications</h3><ul class="mt-2 space-y-1 text-gray-200"><li>✓ AI for Beginners – IBM</li><li>✓ Computer Programming Certification (CSC) | Apr 2023 – Nov 2023</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE COMPETENCIES + SKILLS (Cloud Arch / Linux Systems) -->
+  <section id="skills" class="py-20 px-6 md:px-12 bg-black/20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12"><span class="text-cyan-400 text-sm tracking-widest">— CORE COMPETENCIES</span><h2 class="text-4xl md:text-5xl font-bold section-title">Cloud & Linux Arsenal</h2></div>
+      <div class="flex flex-wrap justify-center gap-4 mb-10">
+        <span class="competency-chip"><i class="fab fa-aws"></i> AWS & Cloud-Native <span class="text-xs text-yellow-300 ml-1">(Learning)</span></span>
+        <span class="competency-chip"><i class="fab fa-linux"></i> Linux Systems / Hardening</span>
+        <span class="competency-chip"><i class="fas fa-code-branch"></i> Infrastructure as Code (Terraform basics)</span>
+        <span class="competency-chip"><i class="fas fa-dharmachakra"></i> Containers / K8s</span>
+        <span class="competency-chip"><i class="fas fa-brain"></i> Python / TensorFlow / AI</span>
+        <span class="competency-chip"><i class="fas fa-shield-alt"></i> Cybersecurity basics</span>
+        <span class="competency-chip"><i class="fas fa-terminal"></i> GRUB / BIOS / OS Troubleshooting</span>
+      </div>
+      <p class="text-center text-gray-400 text-sm">✦ Continuously evolving — AWS Solutions Architect path, Linux security, and DevOps tooling ✦</p>
+    </div>
+  </section>
+
+  <!-- Linux Systems highlight section -->
+  <section id="linux" class="py-16 px-6 md:px-12">
+    <div class="max-w-6xl mx-auto glass-card p-8 flex flex-col md:flex-row gap-8 items-center justify-between">
+      <div><i class="fab fa-linux text-6xl text-cyan-300/70"></i></div>
+      <div class="flex-1"><h3 class="text-2xl font-bold">Linux Systems & Customization</h3><p class="text-gray-300 mt-2">Deep knowledge of Linux/Ubuntu environment, GRUB customization, performance tuning, and bash scripting. Building a secure & minimalistic workflow.</p></div>
+      <div><span class="featured-tag bg-cyan-500/20 text-cyan-200"><i class="fas fa-microchip"></i> Ubuntu | Arch ready</span></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS / FEATURED SOLUTIONS (inspired by image cards) -->
+  <section id="projects" class="py-24 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14"><span class="text-cyan-400 tracking-widest text-sm">— FEATURED SOLUTIONS</span><h2 class="text-4xl md:text-5xl font-bold section-title mt-2">Innovation in Action</h2><p class="text-gray-300 mt-3">AI-driven security, intelligent interviewers, and predictive analytics</p></div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- NeuralPath -->
+        <div class="glass-card overflow-hidden group transition-all"><div class="h-52 overflow-hidden bg-gray-900"><img src="images/neuralpath.png" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/800x500/0f212e/cyan?text=NeuralPath+AI'"></div><div class="p-6"><h3 class="text-2xl font-bold flex flex-wrap gap-2 items-center">NeuralPath AI <span class="featured-tag text-[11px] bg-cyan-500/20">Top-25 Finalist</span></h3><p class="text-gray-300 mt-2">AI-driven cyber threat detection using Python, TensorFlow & Flask – real-time prevention engine.</p><a href="https://rohitbapu.github.io/Neuralpath_Website/" target="_blank" class="inline-flex items-center gap-1 text-cyan-300 mt-4 hover:gap-2 transition">Live Demo →</a></div></div>
+        <!-- PhishGuard -->
+        <div class="glass-card overflow-hidden group"><div class="h-52 overflow-hidden bg-gray-900"><img src="images/phishguard.png" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/0f212e/cyan?text=PhishGuard'"></div><div class="p-6"><h3 class="text-2xl font-bold">PhishGuard AI <span class="featured-tag bg-cyan-500/20">IBM Challenger</span></h3><p class="text-gray-300 mt-2">Proactive phishing mitigation with ML classifier & browser extension – top‑25 hackathon.</p><a href="https://rohitbapu.github.io/Website/" target="_blank" class="inline-flex items-center gap-1 text-cyan-300 mt-4 hover:gap-2 transition">Live Demo →</a></div></div>
+        <!-- MockForge -->
+        <div class="glass-card overflow-hidden"><div class="h-52 overflow-hidden bg-gray-900"><img src="images/mockforge.png" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/0f212e/cyan?text=MockForge'"></div><div class="p-6"><h3 class="text-2xl font-bold">MockForge AI <span class="featured-tag bg-yellow-500/20 text-yellow-200">🏆 1st Prize</span></h3><p class="text-gray-300 mt-2">Intelligent AI interviewer using NLP & speech evaluation – won top prize.</p><a href="https://mockview-5.preview.emergentagent.com/" target="_blank" class="inline-flex items-center gap-1 text-cyan-300 mt-4 hover:gap-2 transition">Live Demo →</a></div></div>
+        <!-- RenewAi -->
+        <div class="glass-card overflow-hidden"><div class="h-52 overflow-hidden bg-gray-900"><img src="images/renewai.png" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/0f212e/cyan?text=RenewAi'"></div><div class="p-6"><h3 class="text-2xl font-bold">RenewAi Forecaster <span class="featured-tag">ML Analytics</span></h3><p class="text-gray-300 mt-2">Predictive analytics for renewable energy trends – optimizing solar/wind distribution.</p><span class="text-gray-400 text-sm mt-2 inline-block">Case study on request</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="py-24 px-6 md:px-12 relative">
+    <div class="max-w-6xl mx-auto text-center">
+      <span class="text-cyan-400 tracking-widest text-sm font-semibold">— CONNECT DIRECTLY</span>
+      <h2 class="text-4xl md:text-5xl font-bold section-title mt-2">Let's collaborate</h2>
+      <p class="text-gray-300 max-w-xl mx-auto mt-4">Prefer direct conversations? Reach out via email or social — I’ll respond within 24h.</p>
+      <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+        <a href="mailto:rohitbapu2008@gmail.com" class="glass-card p-5 flex flex-col items-center gap-2 transition-all hover:scale-105"><i class="fas fa-envelope text-cyan-400 text-3xl"></i><p class="text-white font-medium text-sm">rohitbapu2008@gmail.com</p><span class="text-gray-400 text-xs">Send mail</span></a>
+        <a href="https://www.linkedin.com/in/rohit-bapu-s-b-572a46303/" target="_blank" class="glass-card p-5 flex flex-col items-center gap-2"><i class="fab fa-linkedin text-cyan-400 text-3xl"></i><p class="text-white font-medium">LinkedIn</p><span class="text-gray-400 text-xs">/rohit-bapu</span></a>
+        <a href="https://github.com/Rohitbapu" target="_blank" class="glass-card p-5 flex flex-col items-center gap-2"><i class="fab fa-github text-cyan-400 text-3xl"></i><p class="text-white font-medium">GitHub</p><span class="text-gray-400 text-xs">/Rohitbapu</span></a>
+        <div class="glass-card p-5 flex flex-col items-center gap-2"><i class="fas fa-map-marker-alt text-cyan-400 text-3xl"></i><p class="text-white">Madurai, India</p><span class="text-gray-400 text-xs">Remote available</span></div>
+      </div>
+      <p class="text-gray-500 text-sm mt-12">✉️ For opportunities & collaborations, just click the email — no spam.</p>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10 py-8 text-center text-gray-500 text-sm">
+    © 2025 Rohit Bapu S B — Built with ⚡ for cloud & AI innovation.
+  </footer>
+</main>
+
+<!-- All JavaScript is inline now – no external script.js needed -->
+<script>
+  (function() {
+    // Ensure GSAP and ScrollTrigger are ready
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      
+      // Hero animations – start from current visible state, then animate in (no hiding)
+      gsap.from('#home h1', { duration: 0.9, y: 50, opacity: 0, ease: "power3.out", delay: 0.1 });
+      gsap.from('#home .inline-flex', { duration: 0.7, y: 20, opacity: 0, delay: 0.2 });
+      gsap.from('#home .text-xl', { duration: 0.8, y: 30, opacity: 0, delay: 0.25 });
+      gsap.from('#home p', { duration: 0.8, y: 20, opacity: 0, delay: 0.3 });
+      gsap.from('#home .flex-wrap a', { duration: 0.6, scale: 0.95, opacity: 0, delay: 0.4, stagger: 0.1 });
+      gsap.from('.laptop-mock', { duration: 1, x: 40, opacity: 0, delay: 0.3, ease: "back.out(0.3)" });
+      
+      // Glass cards – only animate when they come into view; they remain visible by default
+      gsap.utils.toArray('.glass-card').forEach((card) => {
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+          },
+          opacity: 0,
+          y: 35,
+          duration: 0.7,
+          ease: "power2.out"
+        });
+      });
+      
+      // Competency chips – subtle scale-up on scroll
+      gsap.utils.toArray('.competency-chip').forEach((chip) => {
+        gsap.from(chip, {
+          scrollTrigger: {
+            trigger: '#skills',
+            start: "top 75%",
+            toggleActions: "play none none reverse"
+          },
+          opacity: 0,
+          scale: 0.85,
+          duration: 0.5,
+          ease: "back.out(0.2)"
+        });
+      });
+      
+      // Project cards individual stagger
+      gsap.utils.toArray('#projects .glass-card').forEach((card, i) => {
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: '#projects',
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+          },
+          opacity: 0,
+          y: 40,
+          duration: 0.6,
+          delay: i * 0.1
+        });
+      });
+    } else {
+      console.warn("GSAP or ScrollTrigger not loaded – animations disabled, but all content remains visible.");
+    }
+    
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const sideMenu = document.getElementById('sideMenu');
+    const overlay = document.getElementById('overlay');
+    if (menuBtn && sideMenu) {
+      const closeSidebar = () => {
+        sideMenu.classList.remove('open');
+        if(overlay) overlay.classList.remove('active');
+      };
+      const openSidebar = () => {
+        sideMenu.classList.add('open');
+        if(overlay) overlay.classList.add('active');
+      };
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (sideMenu.classList.contains('open')) closeSidebar();
+        else openSidebar();
+      });
+      if(overlay) overlay.addEventListener('click', closeSidebar);
+      document.querySelectorAll('#sideMenu .nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          if(window.innerWidth < 1024) closeSidebar();
+        });
+      });
+    }
+    
+    // Smooth scroll with offset (for fixed navbar/sidebar)
+    document.querySelectorAll('.nav-link').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(targetId);
+          if (target) {
+            const offset = 30;
+            const elementPosition = target.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top: elementPosition - offset, behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  /* additional button styles from original but keeping consistency */
+  .btn-cyber {
+    background: linear-gradient(95deg, #0f2b3d, #0a4c5c);
+    border: 1px solid rgba(0, 230, 250, 0.5);
+  }
+  .btn-cyber:hover {
+    background: linear-gradient(95deg, #0f3b4e, #0e5f72);
+    box-shadow: 0 0 12px #00ccff66;
+  }
+  .glass-card img {
+    transition: transform 0.5s ease;
+  }
+  .group:hover .group-hover\:scale-105 {
+    transform: scale(1.05);
+  }
+  /* ensure no hidden elements on any state */
+  .glass-card, .competency-chip, .laptop-mock, #home h1, #home p, #home .inline-flex, #home .flex-wrap a {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+</style>
+</body>
+</html>

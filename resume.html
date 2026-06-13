@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sivasangaran S - Resume</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      width: 210mm;
+      height: 297mm;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, sans-serif;
+      -webkit-print-color-adjust: exact;
+      display: flex;
+      background-color: #ffffff;
+    }
+    
+    /* Left Sidebar */
+    .sidebar {
+      width: 33%;
+      height: 100%;
+      background-color: #172554; /* Deep Navy Blue */
+      color: #f1f5f9;
+      padding: 35px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .profile-container {
+      width: 125px;
+      height: 125px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 25px auto;
+      border: 3px solid #60a5fa; /* Blue-400 Accent */
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    }
+    
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    
+    .sidebar-section {
+      margin-bottom: 28px;
+    }
+    
+    .sidebar-section:last-child {
+      margin-bottom: 0;
+    }
+    
+    .sidebar-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #60a5fa; /* Blue-400 */
+      margin-bottom: 12px;
+      border-bottom: 1px solid #1e3a8a;
+      padding-bottom: 5px;
+      text-transform: uppercase;
+    }
+    
+    .contact-list {
+      list-style: none;
+    }
+    
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    
+    .contact-list a {
+      color: #60a5fa;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+    
+    .icon {
+      width: 14px;
+      height: 14px;
+      margin-right: 8px;
+      flex-shrink: 0;
+      stroke: #60a5fa;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    
+    .education-item {
+      margin-bottom: 12px;
+    }
+    
+    .education-item:last-child {
+      margin-bottom: 0;
+    }
+    
+    .edu-degree {
+      font-weight: 700;
+      font-size: 11px;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+    
+    .edu-school {
+      font-size: 10px;
+      color: #cbd5e1;
+      margin: 3px 0;
+      line-height: 1.3;
+    }
+    
+    .edu-date {
+      font-size: 9px;
+      color: #94a3b8;
+    }
+    
+    .sidebar-list {
+      list-style: none;
+    }
+    
+    .sidebar-list li {
+      position: relative;
+      padding-left: 12px;
+      font-size: 10.5px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    
+    .sidebar-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #60a5fa;
+      font-weight: bold;
+    }
+    
+    /* Right Main Content */
+    .main {
+      width: 67%;
+      height: 100%;
+      background-color: #ffffff;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+    
+    .name {
+      font-size: 28px;
+      font-weight: 800;
+      color: #172554; /* Match sidebar */
+      margin: 0 0 4px 0;
+      letter-spacing: 0.5px;
+    }
+    
+    .title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #2563eb; /* Blue-600 */
+      margin: 0;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    
+    .section {
+      margin-bottom: 22px;
+    }
+    
+    .section:last-child {
+      margin-bottom: 0;
+    }
+    
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #172554; /* Consistent Navy Slate */
+      letter-spacing: 1.2px;
+      margin: 0 0 12px 0;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 4px;
+      text-transform: uppercase;
+    }
+    
+    .profile-text {
+      font-size: 10.5px;
+      color: #334155; /* Slate-700 */
+      line-height: 1.5;
+      margin: 0;
+      text-align: justify;
+    }
+    
+    .skills-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .skills-category {
+      font-size: 10.5px;
+      line-height: 1.4;
+      display: flex;
+    }
+    
+    .skills-label {
+      font-weight: 700;
+      color: #172554;
+      width: 140px;
+      flex-shrink: 0;
+    }
+    
+    .skills-value {
+      color: #475569;
+    }
+    
+    .project-item {
+      margin-bottom: 14px;
+    }
+    
+    .project-item:last-child {
+      margin-bottom: 0;
+    }
+    
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+    
+    .project-name {
+      font-weight: 700;
+      font-size: 11.5px;
+      color: #172554;
+    }
+    
+    .project-date {
+      font-size: 9.5px;
+      color: #64748b;
+      font-weight: 700;
+    }
+    
+    .project-desc {
+      font-size: 10px;
+      color: #64748b;
+      margin: 0 0 5px 0;
+      font-style: italic;
+    }
+    
+    .project-bullets {
+      margin: 0;
+      padding-left: 18px;
+    }
+    
+    .project-bullets li {
+      font-size: 10.5px;
+      color: #334155;
+      margin-bottom: 3px;
+      line-height: 1.4;
+    }
+    
+    .achievements-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+    
+    .achievements-list li {
+      font-size: 10.5px;
+      color: #334155;
+      margin-bottom: 5px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="profile-container">
+      <img src="sivasangaran.jpg" alt="Sivasangaran S" class="profile-photo">
+    </div>
+    
+    <div class="sidebar-section">
+      <h3 class="sidebar-title">Contact</h3>
+      <ul class="contact-list">
+        <li>
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span class="contact-text">+91 8056239558</span>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <span class="contact-text"><a href="mailto:sivasangaran827@gmail.com">sivasangaran827@gmail.com</a></span>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+          <span class="contact-text"><a href="https://www.linkedin.com/in/sivasangaran-s-9b3051383" target="_blank">LinkedIn Profile</a></span>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          <span class="contact-text"><a href="https://github.com/sivasangaran-gif" target="_blank">GitHub Profile</a></span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="sidebar-section">
+      <h3 class="sidebar-title">Education</h3>
+      <div class="education-item">
+        <div class="edu-degree">Bachelor of Engineering</div>
+        <div class="edu-school">Velammal College of Engineering and Technology</div>
+        <div class="edu-date">Madurai, Tamil Nadu</div>
+      </div>
+    </div>
+    
+    <div class="sidebar-section">
+      <h3 class="sidebar-title">Certifications</h3>
+      <ul class="sidebar-list">
+        <li>IBM Z Day 2025 – AI & Data</li>
+        <li>HP LIFE – AI for Beginners</li>
+        <li>HP LIFE – Foundations of IT</li>
+      </ul>
+    </div>
+    
+    <div class="sidebar-section">
+      <h3 class="sidebar-title">Languages</h3>
+      <ul class="sidebar-list">
+        <li>English (Professional)</li>
+        <li>Tamil (Native)</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="main">
+    <div class="header">
+      <h1 class="name">SIVASANGARAN S.</h1>
+      <h2 class="title">Computer Science Undergraduate</h2>
+    </div>
+    
+    <div class="section">
+      <h3 class="section-title">Career Objective</h3>
+      <p class="profile-text">
+        Dedicated and enthusiastic Computer Science Engineering student pursuing undergraduate studies at Velammal College of Engineering and Technology, Madurai. Passionate about software development, artificial intelligence, cybersecurity, and emerging technologies. Combines a strong foundation in programming languages (C, C++, Python) with practical experience building intelligent applications. Proactive in hackathons and coding competitions, driven by a continuous learning mindset to transform innovative concepts into secure, impactful software solutions that address real-world challenges.
+      </p>
+    </div>
+    
+    <div class="section">
+      <h3 class="section-title">Key Skills</h3>
+      <div class="skills-grid">
+        <div class="skills-category">
+          <span class="skills-label">Languages:</span>
+          <span class="skills-value">C, C++, Python, SQL</span>
+        </div>
+        <div class="skills-category">
+          <span class="skills-label">Web Development:</span>
+          <span class="skills-value">Flask, Tailwind CSS, SQLite, HTML, CSS</span>
+        </div>
+        <div class="skills-category">
+          <span class="skills-label">AI & ML:</span>
+          <span class="skills-value">PyTorch, OpenEnv, Reinforcement Learning, AI/ML Specializations</span>
+        </div>
+        <div class="skills-category">
+          <span class="skills-label">Database Systems:</span>
+          <span class="skills-value">Database Management Systems (DBMS)</span>
+        </div>
+        <div class="skills-category">
+          <span class="skills-label">Dev & Version Control:</span>
+          <span class="skills-value">Git, GitHub Version Control</span>
+        </div>
+        <div class="skills-category">
+          <span class="skills-label">Core Specialities:</span>
+          <span class="skills-value">Data Structures & Algorithms, Cybersecurity Fundamentals, Team Leadership</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h3 class="section-title">Academic Projects</h3>
+      
+      <div class="project-item">
+        <div class="project-header">
+          <span class="project-name">VESTABIO AI – Smart Health & Food Analysis Platform</span>
+          <span class="project-date">2026</span>
+        </div>
+        <p class="project-desc">AI-powered web platform designed to analyze dietary and environmental data to provide personalized insights.</p>
+        <ul class="project-bullets">
+          <li>Developed backend architecture and database schemas using Flask and SQLite for environmental and dietary tracking.</li>
+          <li>Integrated PyTorch to power AI recommendation engines designed to promote healthier lifestyle choices.</li>
+          <li>Crafted a responsive user interface with Tailwind CSS for clean user data visualization.</li>
+        </ul>
+      </div>
+
+      <div class="project-item">
+        <div class="project-header">
+          <span class="project-name">Code Review Assistant</span>
+          <span class="project-date">2026</span>
+        </div>
+        <p class="project-desc">Intelligent developer assistant that automates source code inspection and analysis.</p>
+        <ul class="project-bullets">
+          <li>Programmed an automated analysis engine to identify syntax errors, bug patterns, and code smells in real-time.</li>
+          <li>Designed modules that suggest standard improvements and coding best practices, boosting readability.</li>
+          <li>Helped streamline the development lifecycle by reducing debugging overhead and code review turn-arounds.</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h3 class="section-title">Achievements & Co-Curricular</h3>
+      <ul class="achievements-list">
+        <li><strong>Hackathon Prizes:</strong> Secured prizes in local and regional coding competitions, hackathons, and project exhibitions.</li>
+        <li><strong>Leadership & Collaboration:</strong> Actively collaborated in project groups and demonstrated team coordination in building real-world solutions.</li>
+        <li><strong>Continuous Learning:</strong> Regularly participates in workshops and tech symposiums to master emerging technologies.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
